@@ -57,6 +57,10 @@ make status             # Show running containers
 2. **Surgical edits** — Only change what the task requires. Match existing style. Remove only orphans YOUR changes created. Mention (don't delete) unrelated dead code. Litmus test: every changed line traces to the request.
 3. **Goal-driven** — Transform tasks into verifiable goals ("fix bug" → "write reproducing test, then make it pass"). For multi-step work, state a brief plan with a verify check per step.
 
+## Host Access - IMPORTANT!
+- Never SSH into homelab machines (or reach them by any other remote-exec route), even read-only and even when the task asks for host steps.
+- Work only in this repo. For steps that must run on a node, give the user the exact commands to run themselves.
+
 ## Subagent Strategy
 - Use Explore subagent for broad codebase searches and dependency mapping
 - Use general-purpose subagent for multi-step research

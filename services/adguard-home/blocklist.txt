@@ -1,0 +1,25 @@
+! Title: Homelab blocklist
+! Add in AdGuard under Filters -> DNS blocklists (not DNS allowlists).
+!
+! Apple and iCloud stay allowed here as exception rules, not in allowlist.txt:
+! AdGuard checks DNS allowlists before every block rule, so $important could
+! not override them there. In this list, the $important blocks below win.
+@@||apple.com^
+@@||icloud.com^
+
+! Apple ads and ad attribution
+||iadsdk.apple.com^$important
+||api-adservices.apple.com^$important
+||prd-usw2-requestattribution-iad.apple.com^$important
+
+! Apple analytics
+||securemetrics.apple.com^$important
+||supportmetrics.apple.com^$important
+||weather-analytics-events.apple.com^$important
+||books-analytics-events.apple.com^$important
+||notes-analytics-events.apple.com^$important
+
+! App telemetry
+||ingest.t3.codes^
+||otel.gitkraken.com^
+||analytics.brew.sh^

@@ -37,7 +37,7 @@ A **GeeekPi DeskPi RackMate T1 Plus** mini rack housing all compute, storage, an
 </p>
 
 <p align="center">
-  <img src="docs/images/internals-sketch.jpeg" alt="Rack internals diagram" width="500"/>
+  <img src="docs/images/internals-sketch.jpeg" alt="Rack internals diagram" width="700"/>
 </p>
 
 ### Layer Breakdown

@@ -49,6 +49,42 @@ Key fields:
 - `displaysleep 0` / `disksleep 0` — disks and display stay awake
 - `womp 1` — wake-on-LAN is enabled in software, but see caveat below
 
+### On battery (smart plug off)
+
+The output above is the AC profile. With the smart plug off, the Mac runs on battery and sleeps, but it still wakes for a few seconds every 10–20 minutes (dark wakes) to run background tasks. Each wake drains the battery. Power Nap is off on battery to cut those wakes:
+
+```bash
+sudo pmset -b powernap 0
+```
+
+Expected battery profile (`pmset -g custom`):
+
+```text
+Battery Power:
+ Sleep On Power Button 1
+ lowpowermode         0
+ standby              1
+ ttyskeepawake        1
+ hibernatemode        3
+ powernap             0
+ hibernatefile        /var/vm/sleepimage
+ displaysleep         0
+ womp                 1
+ networkoversleep     0
+ sleep                0
+ lessbright           1
+ tcpkeepalive         1
+ disksleep            10
+```
+
+Trade-off: while the Mac sleeps on battery, iCloud, Mail and Calendar sync and Find My location updates pause until the next full wake. To undo: `sudo pmset -b powernap 1`.
+
+To see sleep and wake history, including the reason for each dark wake:
+
+```bash
+pmset -g log | grep -E ' (Sleep|Wake|DarkWake) ' | tail -40
+```
+
 ### Waking the Mac
 
 Despite `womp 1`, real wake-on-LAN over the USB-C Ethernet adapter does **not** work in practice — sending magic packets with `wakeonlan` and then attempting SSH fails. The reliable wake method is a **power cycle via the smart plug**:

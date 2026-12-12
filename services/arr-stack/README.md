@@ -204,3 +204,36 @@ All services are on the `homelab` Docker network and can reach each other by con
 ```bash
 docker network inspect homelab
 ```
+
+### Requests reach Sonarr/Radarr but nothing downloads
+
+Symptoms: Seerr shows the request as approved, but qBittorrent gets nothing. The Sonarr or Radarr log shows `Searching indexers ... 0 active indexers`, `No available indexers`, or `Connection refused (192.168.50.3:8083)`.
+
+Cause: an app reaches another app through the host IP. The web UIs publish on the Tailscale IP only, so `192.168.50.3:<port>` refuses connections, every indexer fails, and Sonarr and Radarr turn them off for a while. Apps must reach each other by container name, which works whatever IP the web UIs publish on.
+
+Fix: set these addresses, then Test and Save each one:
+
+| App | Setting | Value |
+|---|---|---|
+| Prowlarr | Settings > Apps > Sonarr / Radarr | Prowlarr Server `http://prowlarr:9696`, Sonarr Server `http://sonarr:8989`, Radarr Server `http://radarr:7878` |
+| Sonarr, Radarr | Settings > Download Clients > qBittorrent | Host `qbittorrent` |
+| Bazarr | Settings > Sonarr / Radarr | Address `sonarr` / `radarr` |
+
+Next, in Prowlarr, run **Sync App Indexers** (Settings > Apps) to rewrite the indexer URLs in Sonarr and Radarr. Then run **Search All Missing** in Sonarr and Radarr (Wanted > Missing) to grab whatever their RSS sync skipped while the apps could not connect.
+
+Check that no app still uses the LAN IP:
+
+```bash
+cd ~/homelab/services/arr-stack/data
+grep -n '192.168.50.3' bazarr/config/config.yaml
+python3 - <<'EOF'
+import sqlite3
+for app, tables in {'sonarr': ['DownloadClients', 'Indexers'], 'radarr': ['DownloadClients', 'Indexers'], 'prowlarr': ['Applications']}.items():
+    db = sqlite3.connect(f'file:{app}/{app}.db?mode=ro', uri=True)
+    for t in tables:
+        for name, settings in db.execute(f'SELECT Name, Settings FROM {t}'):
+            if '192.168.50.3' in settings: print(app, t, name)
+EOF
+```
+
+No output means every app uses container names.

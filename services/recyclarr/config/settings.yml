@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://schemas.recyclarr.dev/latest/settings-schema.json
+
+# Read once at startup: restart the container after changing this file.
+server:
+  schedule:
+    # Mondays at 05:00 (TZ from the container). Picks up TRaSH Guides updates
+    # and reverts settings changed by hand in the apps.
+    cron: 0 5 * * 1
+  logging:
+    # Readable lines in `docker logs` instead of JSON
+    format: text
+
+# Custom formats that are not part of the TRaSH Guides. Paths are relative
+# to the config directory.
+resource_providers:
+  - name: homelab-radarr
+    type: custom-formats
+    path: custom-formats/radarr
+    service: radarr
+  - name: homelab-sonarr
+    type: custom-formats
+    path: custom-formats/sonarr
+    service: sonarr

@@ -1,0 +1,59 @@
+services:
+  recyclarr:
+    image: ghcr.io/recyclarr/recyclarr:9.0.0
+    container_name: recyclarr
+    restart: unless-stopped
+    # The image is rootless and ignores PUID/PGID; it runs as this user.
+    user: "${PUID:-1000}:${PGID:-1000}"
+
+    # No published ports: syncs run on the built-in schedule or through
+    # `docker exec recyclarr recyclarr sync`.
+
+    volumes:
+      # Profiles, size limits and local custom formats (tracked in git)
+      - ./config:/config:ro
+      # Sync state, logs and the downloaded TRaSH Guides
+      - ./data:/data
+
+    environment:
+      - TZ=${TZ:-Europe/Bucharest}
+      - RECYCLARR_API_KEY=${RECYCLARR_API_KEY:?Set RECYCLARR_API_KEY in .env}
+      - RECYCLARR_STATE_DIR=/data/state
+      - RECYCLARR_DATA_DIR=/data/cache
+      # Read by config/configs/*.yml through !env_var
+      - RADARR_API_KEY=${RADARR_API_KEY:?Set RADARR_API_KEY in .env}
+      - SONARR_API_KEY=${SONARR_API_KEY:?Set SONARR_API_KEY in .env}
+
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:7983/livez"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      # The server answers only after the first TRaSH Guides download
+      start_period: 5m
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+          cpus: "1.0"
+
+    labels:
+      - "com.homelab.service=recyclarr"
+      - "com.homelab.description=Sonarr/Radarr Quality Profile Sync"
+
+    networks:
+      - homelab
+
+networks:
+  homelab:
+    external: true

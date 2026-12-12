@@ -1,0 +1,262 @@
+{
+  "trash_id": "homelab-efficient-hevc",
+  "trash_scores": {
+    "default": 2000
+  },
+  "name": "Efficient HEVC",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "x265/HEVC",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": "[xh][ ._-]?265|\\bHEVC(\\b|\\d)"
+      }
+    },
+    {
+      "name": "1080p",
+      "implementation": "ResolutionSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 1080
+      }
+    },
+    {
+      "name": "QxR",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])(QxR|afm72|Bandi|Bluespots|Celdra|FreetheFish|Garshasp|Ghost|Ime|Kappa|Langbard|LION|Panda|MONOLITH|Natty|r00t|RCVR|RZeroX|SAMPA|Silence|t3nzin|Tigole|YOGI)\\b"
+      }
+    },
+    {
+      "name": "TAoE",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])(TAoE|Ainz|AJJMIN|ANONAZ|ArcX|bccornfo|DNU|DrainedDay|DUHIT|Erie|Frys|Goki|HxD|jb2049|JBENT|Nostradamus|r0b0t|Species180|TheSickle|xtrem3x|WEM)\\b"
+      }
+    },
+    {
+      "name": "HONE",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])HONE\\b"
+      }
+    },
+    {
+      "name": "NAN0",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])NAN0\\b"
+      }
+    },
+    {
+      "name": "SQS",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])SQS\\b"
+      }
+    },
+    {
+      "name": "Vialle",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])Vialle\\b"
+      }
+    },
+    {
+      "name": "DarQ",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])DarQ\\b"
+      }
+    },
+    {
+      "name": "Honeyvera",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])Honeyvera\\b"
+      }
+    },
+    {
+      "name": "LSt",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])LSt\\b"
+      }
+    },
+    {
+      "name": "MNHD",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])MNHD\\b"
+      }
+    },
+    {
+      "name": "SARTRE",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])SARTRE\\b"
+      }
+    },
+    {
+      "name": "dkore",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])dkore\\b"
+      }
+    },
+    {
+      "name": "GRiMM",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])GRiMM\\b"
+      }
+    },
+    {
+      "name": "TimeDistortion",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])TimeDistortion\\b"
+      }
+    },
+    {
+      "name": "bluegreeen",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])bluegreeen\\b"
+      }
+    },
+    {
+      "name": "Chivaman",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])Chivaman\\b"
+      }
+    },
+    {
+      "name": "edge2020",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])edge2020\\b"
+      }
+    },
+    {
+      "name": "noxxus",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])noxxus\\b"
+      }
+    },
+    {
+      "name": "R1GY3B",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])R1GY3B\\b"
+      }
+    },
+    {
+      "name": "Ralphy",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])Ralphy\\b"
+      }
+    },
+    {
+      "name": "ToNaTo",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])ToNaTo\\b"
+      }
+    },
+    {
+      "name": "Vyndros",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])Vyndros\\b"
+      }
+    },
+    {
+      "name": "YELLO",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])YELLO\\b"
+      }
+    },
+    {
+      "name": "cXcY",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])cXcY\\b"
+      }
+    },
+    {
+      "name": "ARCADE",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])ARCADE\\b"
+      }
+    },
+    {
+      "name": "OnlyWeb",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "(?<=^|[\\s.-])OnlyWeb\\b"
+      }
+    }
+  ]
+}

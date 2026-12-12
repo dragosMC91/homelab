@@ -1,0 +1,129 @@
+# yaml-language-server: $schema=https://schemas.recyclarr.dev/latest/config-schema.json
+
+# Radarr: one profile, "Movies 1080p". Size limits set the budget, block
+# lists remove junk, and custom format scores pick the release inside it.
+radarr:
+  movies:
+    base_url: http://radarr:7878
+    api_key: !env_var RADARR_API_KEY
+
+    delete_old_custom_formats: true
+
+    # Do Not Prefer: the custom format score decides. With the app default
+    # a PROPER or REPACK outranks any score and bypasses the upgrade stop.
+    media_management:
+      propers_and_repacks: do_not_prefer
+
+    # MB per minute of runtime. These limits apply to the whole Radarr
+    # instance, so they also bind profiles this file does not manage.
+    # A 2-hour movie is 120x the value: max 70 = 8.2 GiB, max 85 = 10.0 GiB.
+    quality_definition:
+      type: movie
+      qualities:
+        - { name: WEBDL-1080p, min: 20, preferred: 45, max: 70 }
+        - { name: WEBRip-1080p, min: 20, preferred: 45, max: 70 }
+        - { name: Bluray-1080p, min: 20, preferred: 50, max: 85 }
+        - { name: WEBDL-720p, min: 12, preferred: 28, max: 45 }
+        - { name: WEBRip-720p, min: 12, preferred: 28, max: 45 }
+        - { name: Bluray-720p, min: 12, preferred: 28, max: 45 }
+        # Not allowed in "Movies 1080p". Listed with the values Radarr had
+        # before Recyclarr, because the guide default for them is unlimited.
+        - { name: HDTV-720p, min: 0, preferred: 45, max: 65 }
+        - { name: HDTV-1080p, min: 0, preferred: 45, max: 65 }
+        - { name: Remux-1080p, min: 0, preferred: 100, max: 155 }
+        - { name: HDTV-2160p, min: 0, preferred: 100, max: 155 }
+        - { name: WEBDL-2160p, min: 0, preferred: 100, max: 155 }
+        - { name: WEBRip-2160p, min: 0, preferred: 100, max: 155 }
+        - { name: Bluray-2160p, min: 0, preferred: 100, max: 200 }
+        - { name: Remux-2160p, min: 0, preferred: 100, max: 200 }
+
+    quality_profiles:
+      - name: Movies 1080p
+        language: Original
+        reset_unmatched_scores:
+          enabled: true
+        # Upgrades run until the file is 1080p with a score of 0 or more.
+        # A 1080p file with a score of 0 or more is final, so nothing is replaced
+        # only to chase a higher score. A file in a quality that is off
+        # here ranks below everything allowed and is replaced.
+        upgrade:
+          allowed: true
+          until_quality: HD 1080p
+          until_score: 0
+        min_format_score: 0
+        min_upgrade_format_score: 1
+        quality_sort: top
+        # Qualities in one group rank equally: the score decides, not the
+        # source. Everything not listed (Remux, BR-DISK, 2160p, SD) is off.
+        qualities:
+          - name: HD 1080p
+            qualities:
+              - Bluray-1080p
+              - WEBDL-1080p
+              - WEBRip-1080p
+          - name: HD 720p
+            qualities:
+              - Bluray-720p
+              - WEBDL-720p
+              - WEBRip-720p
+
+    custom_formats:
+      # Blocked
+      - trash_ids:
+          - ed38b889b31be83fda192888e2286d83 # BR-DISK
+          - homelab-lq # LQ (homelab): TRaSH's LQ list without Tigole
+          - e204b80c87be9497a8a6eaff48f72905 # LQ (Release Title)
+          - b8cd450cbfa689c0259a01d9e29ba3d6 # 3D
+          - bfd8eb01832d646a0a89c4deb46f8564 # Upscaled
+          - cae4ca30163749b891686f95532519bd # AV1
+          - 923b6abef9b17f937fab56cfcf89e1f1 # DV (w/o HDR fallback)
+          - c465ccc73923871b3eb1802042331306 # Line/Mic Dubbed
+          - b6832f586342ef70d9c128d40c07b872 # Bad Dual Groups
+        assign_scores_to:
+          - name: Movies 1080p
+            score: -10000
+
+      # Lossless audio spends the size budget on sound instead of picture.
+      # A release from a tiered group still passes; any other is rejected.
+      - trash_ids:
+          - 3cafb66171b47f226146a0770576870f # TrueHD
+          - 496f355514737f7d83bf7aa4d24f8169 # TrueHD ATMOS
+          - dcf3ec6938fa32445f590a4da84256cd # DTS-HD MA
+          - 2f22d89048b01681dde8afe203bf2e95 # DTS X
+        assign_scores_to:
+          - name: Movies 1080p
+            score: -1000
+
+      # HDR needs tone-mapping on SDR screens. A release from a tiered group
+      # still passes, ranked below SDR; any other is rejected.
+      - trash_ids:
+          - 493b6d1dbec3c3364c59d7607f7e3405 # HDR
+        assign_scores_to:
+          - name: Movies 1080p
+            score: -500
+
+      # Reputable x265 groups (local custom format)
+      - trash_ids:
+          - homelab-efficient-hevc # Efficient HEVC
+        assign_scores_to:
+          - name: Movies 1080p
+            score: 2000
+
+      # Release group tiers, at the guide's scores (1600 to 1800)
+      - trash_ids:
+          - ed27ebfef2f323e964fb1f61391bcb35 # HD Bluray Tier 01
+          - c20c8647f2746a1f4c4262b0fbbeeeae # HD Bluray Tier 02
+          - 5608c71bcebba0a5e666223bae8c9227 # HD Bluray Tier 03
+          - c20f169ef63c5f40c2def54abaf4438e # WEB Tier 01
+          - 403816d65392c79236dcb6dd591aeda4 # WEB Tier 02
+          - af94e0fe497124d1f9ce732069ec8c3b # WEB Tier 03
+        assign_scores_to:
+          - name: Movies 1080p
+
+      # The guide blocks x265 at 1080p (-10000). Under a size cap it is the
+      # better use of the bytes, so it gets a small bonus instead.
+      - trash_ids:
+          - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
+        assign_scores_to:
+          - name: Movies 1080p
+            score: 100

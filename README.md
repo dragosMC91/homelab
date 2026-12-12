@@ -83,6 +83,7 @@ Each service is fully self-contained in its own directory with its own compose f
 | **Immich** | Self-hosted photo & video management | `2283` (Web UI) | MacBook Pro M1 | [immich](services/immich/) |
 | **Filebrowser** | Web-based file manager (Tailscale-only) | `8082` | `dragospi5` | [filebrowser](services/filebrowser/) |
 | ***arr* stack** | Prowlarr, Radarr, Sonarr, Bazarr, Seerr, qBittorrent (admin web UIs Tailscale-only) | `9696`, `7878`, `8989`, `6767`, `5055`, `8083` | `dragospi5` | [arr-stack](services/arr-stack/) |
+| **Recyclarr** | Syncs quality profiles, size limits and custom formats into Radarr and Sonarr | None published | `dragospi5` | [recyclarr](services/recyclarr/) |
 | **Uptime Kuma** | Uptime monitoring dashboard (Tailscale-only) | `3001` (Web UI) | `nuc` | [uptime-kuma](services/uptime-kuma/) |
 
 ## Hosts

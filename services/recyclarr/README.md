@@ -63,7 +63,7 @@ docker exec recyclarr recyclarr sync --preview   # shows the changes, writes not
 docker exec recyclarr recyclarr sync             # applies them
 ```
 
-A config error stops the server at startup, and with `restart: unless-stopped` the container then restarts in a loop. `docker logs recyclarr` names the file and the problem.
+An error in `settings.yml` stops the server at startup, and with `restart: unless-stopped` the container then restarts in a loop. An error in `config/configs/` does not: the container stays `healthy`, and the broken app keeps its last working config or, after a restart, is left out of syncs. `docker logs recyclarr` names the problem in both cases.
 
 ## Using the Profiles
 

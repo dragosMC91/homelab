@@ -93,7 +93,7 @@ services:
       - homelab
 
   radarr:
-    image: lscr.io/linuxserver/radarr:6.4.4.10685-ls327
+    image: lscr.io/linuxserver/radarr:7.1.2.11103-ls332
     container_name: radarr
     restart: unless-stopped
 

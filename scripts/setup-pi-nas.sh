@@ -367,6 +367,11 @@ if [[ -f "$ZSHRC" ]] && grep -q "^plugins=" "$ZSHRC"; then
     echo "Updated plugins in .zshrc"
 fi
 
+# Oh My Zsh would otherwise offer to pull its master branch into the admin shell.
+if [[ -f "$ZSHRC" ]]; then
+    sed -i "s/^# zstyle ':omz:update' mode disabled/zstyle ':omz:update' mode disabled/" "$ZSHRC"
+fi
+
 # Change default shell to zsh
 if [[ "$(getent passwd "$REAL_USER" | cut -d: -f7)" != "$(command -v zsh)" ]]; then
     chsh -s "$(command -v zsh)" "$REAL_USER"

@@ -18,6 +18,12 @@
 ||weather-analytics-events.apple.com^$important
 ||books-analytics-events.apple.com^$important
 ||notes-analytics-events.apple.com^$important
+||partiality.itunes.apple.com^$important
+||fbs.smoot.apple.com^$important
+
+! Apple diagnostics uploads
+||radarsubmissions.apple.com^$important
+||iphonesubmissions.apple.com^$important
 
 ! App telemetry
 ||ingest.t3.codes^

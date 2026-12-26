@@ -321,6 +321,19 @@ apt-get update -y
 apt-get upgrade -y
 apt-get install -y make
 
+log "Enabling automatic security updates"
+# Debian security updates only, and no automatic reboot: the Raspberry Pi kernel
+# and Docker come from other repositories and are upgraded by hand.
+cat > /etc/apt/apt.conf.d/52unattended-upgrades-local <<'EOF'
+#clear Unattended-Upgrade::Allowed-Origins;
+#clear Unattended-Upgrade::Origins-Pattern;
+Unattended-Upgrade::Origins-Pattern {
+  "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";
+};
+Unattended-Upgrade::Automatic-Reboot "false";
+EOF
+apt-get install -y unattended-upgrades
+
 # ------------------------------------------------------------------
 # 3. Install Zsh + Oh My Zsh
 # ------------------------------------------------------------------
@@ -661,6 +674,10 @@ check "Docker network 'homelab' exists" \
 # SSH
 check "SSH is key-only with no root login" \
     bash -c "sshd -T | grep -qx 'passwordauthentication no' && sshd -T | grep -qx 'permitrootlogin no'"
+
+# Automatic updates
+check "Automatic security updates are enabled" \
+    bash -c "apt-config dump | grep -qx 'APT::Periodic::Unattended-Upgrade \"1\";'"
 
 # Summary
 echo ""

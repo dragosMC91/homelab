@@ -111,6 +111,15 @@ KbdInteractiveAuthentication no
 PermitRootLogin no
 ```
 
+## System updates
+
+| Measure | Scope | Since | Verify |
+|---|---|---|---|
+| Debian security updates install daily (`unattended-upgrades`, limited to the `Debian-Security` origin in `/etc/apt/apt.conf.d/52unattended-upgrades-local`, no automatic reboot); the setup scripts enable it on new installs | `dragospi5`, `pi-infra` | 2026-12-26 | `sudo unattended-upgrade --dry-run -v 2>&1 \| grep 'Allowed origins'` → only `trixie-security`; `systemctl list-timers apt-daily-upgrade.timer` shows a next run |
+| Ubuntu security updates install daily (the Ubuntu Server default) | `nuc` | Install | `apt-config dump \| grep 'APT::Periodic::Unattended-Upgrade'` → `"1"` |
+
+The Raspberry Pi kernel and Docker come from other repositories and are upgraded by hand. No node reboots by itself: reboot when `/var/run/reboot-required` exists.
+
 ## Applications
 
 | Measure | Scope | Since | Verify |

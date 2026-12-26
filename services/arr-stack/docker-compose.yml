@@ -49,7 +49,7 @@ services:
       - homelab
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:2.7.0.5723-ls168
+    image: lscr.io/linuxserver/prowlarr:3.2.1.5871-ls174
     container_name: prowlarr
     restart: unless-stopped
 

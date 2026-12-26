@@ -1,7 +1,13 @@
-server:
+http:
   port: 80
   baseURL: "/"
-  database: /database/database.db
+
+server:
+  database:
+    path: /database/database.sqlite
+    # One-time import of the 1.5.x database. Startup fails if this stays set
+    # after the old file is deleted.
+    migrateFrom: /database/database.db.old
   # Default "tmp" resolves to /home/filebrowser/tmp, writable only by UID 1000
   # in the image. Keep it in the bind mount so any PUID works and the search
   # index (cacheDir/sql) survives container recreation.
@@ -59,6 +65,3 @@ auth:
 userDefaults:
   ui:
     darkMode: true
-  account:
-    permissions:
-      download: true

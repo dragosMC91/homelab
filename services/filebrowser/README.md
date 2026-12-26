@@ -5,15 +5,15 @@ Web-based file manager for the NAS. Runs [FileBrowser Quantum](https://github.co
 ## Quantum Image Paths
 
 - Config: `./config.yaml` mounted at `/home/filebrowser/data/config.yaml` (the image's default `FILEBROWSER_CONFIG` path)
-- Database: `./data/database.db` mounted at `/database/database.db` (set via `server.database` in `config.yaml`)
+- Database: `./data/database.sqlite` mounted at `/database/database.sqlite` (set via `server.database.path` in `config.yaml`)
 - Cache + search index: `./data/tmp` (`server.cacheDir: /database/tmp`). The image default (`/home/filebrowser/tmp`) is writable only by UID 1000, so any other `PUID` crashes at startup with `cacheDir failed to create cache directory`.
 - The image has no PUID/PGID support; compose sets `user: "${PUID}:${PGID}"` directly.
 - Health endpoint: `/health`
 
 ## Migration Notes (from filebrowser v2)
 
-- The v2 database (`data/filebrowser.db`) is **not compatible** and is kept only as a backup — Quantum creates a fresh `database.db` on first start.
-- Default admin credentials are `admin`/`admin` (override with `auth.adminUsername`/`auth.adminPassword` in `config.yaml`). Change the password immediately after first login.
+- The v2 database (`data/filebrowser.db`) is **not compatible** and is kept only as a backup — Quantum creates a fresh `database.sqlite` on first start.
+- On a fresh database, Quantum generates a random admin password, prints it once in the container log (`make logs-filebrowser`) and asks for a new one at first login.
 - Users must be recreated in the UI (Settings → User Management) with the same scopes as before.
 
 ## User Scopes

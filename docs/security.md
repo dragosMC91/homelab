@@ -140,3 +140,4 @@ The Raspberry Pi kernel and Docker come from other repositories and are upgraded
 |---|---|---|---|
 | `.env`, `.env.*`, `data/` and app databases are git-ignored | All services | `aa172f3`, `e0acbe4` | `git check-ignore -v services/<svc>/data/x services/<svc>/.env` |
 | gitleaks `pre-commit` and `pre-push` hooks with a Tailscale key rule (`.githooks/`, `.gitleaks.toml`); the push scan also catches `--no-verify` commits; both fail if gitleaks is missing | Every clone (`make setup` / `make hooks`) | `e0acbe4` | `git config core.hooksPath` → `.githooks`; `gitleaks version` |
+| Renovate proposes image updates as pull requests on the 1st and 15th (`renovate.json`): one grouped pull request for minor and patch versions, one per major version, no automerge. Immich is excluded | All compose services except Immich | 2026-12-26 | `grep -c automerge renovate.json` → `0`; the Dependency Dashboard issue on GitHub lists every image |

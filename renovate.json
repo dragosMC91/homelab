@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [":dependencyDashboard", "group:allNonMajor"],
+  "enabledManagers": ["docker-compose"],
+  "ignorePaths": ["services/immich/**"],
+  "timezone": "Europe/Bucharest",
+  "schedule": ["* * 1,15 * *"],
+  "updateNotScheduled": false,
+  "prHourlyLimit": 0,
+  "packageRules": [
+    {
+      "description": "LinuxServer tags for Prowlarr, Radarr and Sonarr look like 4.0.20.3014-ls5.",
+      "matchPackageNames": [
+        "lscr.io/linuxserver/prowlarr",
+        "lscr.io/linuxserver/radarr",
+        "lscr.io/linuxserver/sonarr"
+      ],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-ls(?<revision>\\d+)$"
+    },
+    {
+      "description": "Skip Sonarr 4.0.20.3014 builds ls325 to ls329, which predate LinuxServer restarting the build counter at ls1.",
+      "matchPackageNames": ["lscr.io/linuxserver/sonarr"],
+      "allowedVersions": "!/^4\\.0\\.20\\.3014-ls32[5-9]$/"
+    },
+    {
+      "description": "LinuxServer tags for qBittorrent look like 5.3.0_v2.1.2-ls487, where v2.1.2 is the libtorrent version.",
+      "matchPackageNames": ["lscr.io/linuxserver/qbittorrent"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)_v\\d+\\.\\d+\\.\\d+-ls(?<build>\\d+)$"
+    },
+    {
+      "description": "LinuxServer tags for Bazarr look like v1.6.2-ls372.",
+      "matchPackageNames": ["lscr.io/linuxserver/bazarr"],
+      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$"
+    }
+  ]
+}

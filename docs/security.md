@@ -131,6 +131,7 @@ The Raspberry Pi kernel and Docker come from other repositories and are upgraded
 | Images pinned to exact versions at or above current security fixes | All services | `3ccc50f`, `ccee318` | `grep -hn 'image:' services/*/docker-compose.yml` |
 | Samba: SMB3.11 minimum, encryption and signing mandatory | `dragospi5` | `2f55dc6` | `sudo testparm -s \| grep -E 'min protocol\|smb encrypt\|signing'` |
 | Media NFS export is read-only and limited to the NUC's address; the NUC mounts it `ro,noexec,nosuid,nodev` | `dragospi5`, `nuc` | 2026-12-26 | `sudo exportfs -v` shows `ro`; `findmnt -no OPTIONS /mnt/nas-media` starts with `ro,nosuid,nodev,noexec` |
+| FileBrowser Quantum 2.1.1-stable or later (fixes GHSA-jg32-ppcc-ph62 and GHSA-c7pj-xjp9-x4xp) | `dragospi5` | 2026-12-26 (`329c79d`) | `docker ps --filter name=filebrowser --format '{{.Image}}'` |
 | FileBrowser admin password changed from the `admin/admin` default | `dragospi5` | 2026-11-01 | Logging in as `admin` / `admin` fails |
 
 ## Repository

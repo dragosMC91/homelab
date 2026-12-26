@@ -1,6 +1,6 @@
 services:
   recyclarr:
-    image: ghcr.io/recyclarr/recyclarr:9.0.0
+    image: ghcr.io/recyclarr/recyclarr:9.2.0
     container_name: recyclarr
     restart: unless-stopped
     # The image is rootless and ignores PUID/PGID; it runs as this user.

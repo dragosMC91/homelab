@@ -157,7 +157,7 @@ Open `http://<pi-tailscale-ip>:6767`. Bazarr mounts `/media` at the same path as
 4. **Providers**: Settings > Providers — add several, so one provider's daily limit or outage doesn't stall searches:
    - **OpenSubtitles.com** — free account registered at opensubtitles.com, not the older opensubtitles.org (its accounts fail with AuthenticationError). Enter the username, not the email; the free tier caps daily downloads
    - **SubDL** — free account; generate an API key in its profile settings
-   - **Gestdown (Addic7ed proxy)** — TV shows, no account needed
+   - **Subvault (Addic7ed proxy)** — TV shows, no account needed
    - **YIFY Subtitles** — movies, no account needed
 5. **Embedded subtitles**: Settings > Subtitles > Files — keep **Treat Embedded Subtitles as Downloaded** on (text tracks inside the file already count), and enable **Ignore Embedded PGS Subtitles** and **Ignore Embedded VobSub Subtitles**. Those are images: Jellyfin must burn them into the video, which forces a transcode, so Bazarr should fetch a text `.srt` instead.
 6. **Search**: Settings > Subtitles > Search — keep the defaults (minimum score 90% episodes / 70% movies, Adaptive Searching on) and turn off **Upgrade Manually Downloaded or Translated Subtitles**, so subtitles you picked by hand are not replaced.

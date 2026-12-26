@@ -129,6 +129,7 @@ The Raspberry Pi kernel and Docker come from other repositories and are upgraded
 | qBittorrent: no auth bypass for localhost or subnets; UPnP off | arr-stack | 2026-11-01 | Tools → Options → Web UI and Connection |
 | Images pinned to exact versions at or above current security fixes | All services | `3ccc50f`, `ccee318` | `grep -hn 'image:' services/*/docker-compose.yml` |
 | Samba: SMB3.11 minimum, encryption and signing mandatory | `dragospi5` | `2f55dc6` | `sudo testparm -s \| grep -E 'min protocol\|smb encrypt\|signing'` |
+| Media NFS export is read-only and limited to the NUC's address; the NUC mounts it `ro,noexec,nosuid,nodev` | `dragospi5`, `nuc` | 2026-12-26 | `sudo exportfs -v` shows `ro`; `findmnt -no OPTIONS /mnt/nas-media` starts with `ro,nosuid,nodev,noexec` |
 | FileBrowser admin password changed from the `admin/admin` default | `dragospi5` | 2026-11-01 | Logging in as `admin` / `admin` fails |
 
 ## Repository

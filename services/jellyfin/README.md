@@ -45,7 +45,7 @@ SSH into the Pi 5 (`192.168.50.3`):
 sudo apt-get install -y nfs-kernel-server
 
 # Export the media directory to the NUC only
-echo '/mnt/nas-hdd/media 192.168.50.4(rw,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)' | sudo tee -a /etc/exports
+echo '/mnt/nas-hdd/media 192.168.50.4(ro,sync,no_subtree_check,all_squash,anonuid=1000,anongid=1000)' | sudo tee -a /etc/exports
 
 # Apply and enable
 sudo exportfs -ra
@@ -62,10 +62,10 @@ sudo apt-get install -y nfs-common
 
 # Create mount point and mount
 sudo mkdir -p /mnt/nas-media
-sudo mount -t nfs 192.168.50.3:/mnt/nas-hdd/media /mnt/nas-media
+sudo mount -t nfs -o ro 192.168.50.3:/mnt/nas-hdd/media /mnt/nas-media
 
 # Make it permanent
-echo '192.168.50.3:/mnt/nas-hdd/media /mnt/nas-media nfs defaults,_netdev,noexec,nosuid,nodev 0 0' | sudo tee -a /etc/fstab
+echo '192.168.50.3:/mnt/nas-hdd/media /mnt/nas-media nfs ro,_netdev,noexec,nosuid,nodev 0 0' | sudo tee -a /etc/fstab
 
 # Verify
 ls /mnt/nas-media/

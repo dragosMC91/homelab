@@ -1,6 +1,6 @@
 services:
   qbittorrent:
-    image: lscr.io/linuxserver/qbittorrent:5.3.2_v2.1.3-ls496
+    image: lscr.io/linuxserver/qbittorrent:5.3.2_v2.1.3-ls498
     container_name: qbittorrent
     restart: unless-stopped
 
@@ -49,7 +49,7 @@ services:
       - homelab
 
   prowlarr:
-    image: lscr.io/linuxserver/prowlarr:3.2.1.5871-ls174
+    image: lscr.io/linuxserver/prowlarr:3.2.1.5871-ls175
     container_name: prowlarr
     restart: unless-stopped
 
@@ -93,7 +93,7 @@ services:
       - homelab
 
   radarr:
-    image: lscr.io/linuxserver/radarr:7.1.2.11103-ls332
+    image: lscr.io/linuxserver/radarr:7.1.2.11103-ls333
     container_name: radarr
     restart: unless-stopped
 
@@ -183,7 +183,7 @@ services:
       - homelab
 
   bazarr:
-    image: lscr.io/linuxserver/bazarr:v1.6.3-ls378
+    image: lscr.io/linuxserver/bazarr:v1.6.3-ls379
     container_name: bazarr
     restart: unless-stopped
 
